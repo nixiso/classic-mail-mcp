@@ -154,7 +154,7 @@ async function main() {
       "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
     );
     const origin = req.headers.origin;
-    if (origin && ![config.baseUrl, 'https://chatgpt.com'].includes(origin)) {
+    if (origin && ![config.baseUrl, 'https://chatgpt.com', 'https://claude.ai'].includes(origin)) {
       res.writeHead(403).end();
       req.resume();
       return;

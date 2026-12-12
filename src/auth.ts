@@ -10,10 +10,11 @@ import { SignJWT, jwtVerify, decodeJwt } from 'jose';
 export type Session = { email: string; sub: string };
 export const SCOPES = ['openid', 'email'];
 export const CHATGPT_CALLBACK = 'https://chatgpt.com/connector_platform_oauth_redirect';
+export const CLAUDE_CALLBACK = 'https://claude.ai/api/mcp/auth_callback';
 
 /** Native Codex returns to a temporary loopback listener, never an arbitrary web host. */
 export function isAllowedCallback(uri: unknown): uri is string {
-  if (uri === CHATGPT_CALLBACK) return true;
+  if (uri === CHATGPT_CALLBACK || uri === CLAUDE_CALLBACK) return true;
   if (typeof uri !== 'string') return false;
   const match =
     /^http:\/\/(?:127\.0\.0\.1|localhost):([1-9]\d{0,4})\/callback(?:\/[A-Za-z0-9_-]{1,128})?$/.exec(
@@ -41,6 +42,7 @@ export function createProxy(baseUrl: string, secrets: Secrets, db: Database) {
     // before registration/authorization; registered redirect URIs remain exact-match bound.
     allowedRedirectUriPatterns: [
       CHATGPT_CALLBACK,
+      CLAUDE_CALLBACK,
       'http://127.0.0.1:*/callback*',
       'http://localhost:*/callback*',
     ],
