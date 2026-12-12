@@ -151,7 +151,7 @@ async function main() {
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://accounts.google.com https://claude.ai; base-uri 'none'; frame-ancestors 'none'",
     );
     const origin = req.headers.origin;
     if (origin && ![config.baseUrl, 'https://chatgpt.com', 'https://claude.ai'].includes(origin)) {
